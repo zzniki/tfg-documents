@@ -1,0 +1,165 @@
+% !TEX program = xelatex
+\documentclass[11pt, a4paper, oneside]{report}
+
+% IMPORTS
+\usepackage{subfiles}
+
+% LANGUAGE & ENCODING
+\usepackage[english]{babel}
+\usepackage{csquotes}
+
+% SYSTEM FONT
+\usepackage{fontspec}
+% Uncomment the font installed on your system:
+\setmainfont{Arial}
+% \setmainfont{Calibri}
+% \setmainfont{Liberation Sans} % Good Linux/Overleaf alternative to Arial
+% \setmainfont{Carlito}         % Good Linux/Overleaf alternative to Calibri
+
+% PAGE MARGINS & LAYOUT (A4, Single-sided, 3cm top, 2.5cm rest)
+\usepackage[
+    a4paper,
+    top=3cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm,
+    bindingoffset=0cm,
+    headheight=15pt
+]{geometry}
+
+% LINE SPACING (1.5) & ALIGNMENT
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[document]{ragged2e}
+\setlength{\RaggedRightParindent}{0em}
+
+% CORPORATE COLOR (#E57C00) & GRAPHICS
+\usepackage[table]{xcolor}
+\definecolor{tecnocampus}{HTML}{E57C00}
+\usepackage{graphicx}
+
+% HEADINGS SIZES (18pt Chapters, 16pt Sections, 14pt Subsections)
+\usepackage{titlesec}
+
+% Chapter: 18pt, Bold, starts on new page without blank pages (handled by 'oneside')
+\titleformat{\chapter}[hang]
+  {\normalfont\fontsize{18}{22}\bfseries\color{black}}
+  {\thechapter.}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+% Section: 16pt, Bold
+\titleformat{\section}
+  {\normalfont\fontsize{16}{19}\bfseries}
+  {\thesection}{1em}{}
+
+% Subsection: 14pt, Bold
+\titleformat{\subsection}
+  {\normalfont\fontsize{14}{17}\bfseries}
+  {\thesubsection}{1em}{}
+
+% HEADERS & FOOTERS ("Pàgina X de Y" + Orange Line #E57C00)
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{etoolbox}
+
+\pagestyle{fancy}
+\fancyhf{} % Clear default headers/footers
+
+% Store the current chapter title
+\renewcommand{\chaptermark}[1]{%
+    \markboth{\thechapter.\ #1}{}%
+}
+
+% Header: Current chapter title on the left
+\fancyhead[L]{\small\leftmark}
+
+% Footer: Page X of Y
+\fancyfoot[C]{\small Page \thepage\ of \pageref{LastPage}}
+
+% Orange header and footer rules
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\footrulewidth}{0.8pt}
+
+\renewcommand{\headrule}{%
+    {\color{tecnocampus}\hrule width\headwidth height\headrulewidth}
+}
+\renewcommand{\footrule}{%
+    {\color{tecnocampus}\hrule width\headwidth height\footrulewidth}
+}
+
+% Chapter-opening pages (plain style)
+\fancypagestyle{plain}{
+    \fancyhf{}
+
+    % Show current chapter in header
+    \fancyhead[L]{\small\leftmark}
+
+    % Footer
+    \fancyfoot[C]{\small Page \thepage\ of \pageref{LastPage}}
+
+    % Orange rules
+    \renewcommand{\headrulewidth}{0.8pt}
+    \renewcommand{\footrulewidth}{0.8pt}
+}
+
+% CAPTIONS (Fig. X.Y & Taula X.Y)
+\usepackage{caption}
+\captionsetup[figure]{name=Fig., labelsep=period, font=small, labelfont=bf}
+\captionsetup[table]{name=Table, labelsep=period, font=small, labelfont=bf}
+
+% Ensure numbering is Chapter.Item (X.Y)
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+
+% GLOSSARY & ACRONYMS (Alphabetically sorted)
+\usepackage[acronym, toc, nonumberlist]{glossaries}
+\makeglossaries
+
+% Example Glossary & Acronym entries:
+\newglossaryentry{latex}{
+    name={LaTeX},
+    description={Sistema de composició de textos d'alta qualitat tipogràfica}
+}
+\newacronym{tfg}{TFG}{Treball de Fi de Grau}
+
+% 10. LINKS & METADATA
+\usepackage[hidelinks]{hyperref}
+
+% ==============================================================================
+% DOCUMENT START
+% ==============================================================================
+\begin{document}
+
+\subfile{chapters/00_coverpage.tex}
+
+% ÍNDEXS (TABLES OF CONTENTS, FIGURES, TABLES)
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+
+\listoffigures
+\clearpage
+
+\listoftables
+\clearpage
+
+% GLOSSARI I ACRÒNIMS
+% Prints glossaries sorted alphabetically (requires running makeglossaries)
+% \printglossary[title={Glossari de termes}]
+% \clearpage
+% \printglossary[type=\acronymtype, title={Llista d'acrònims}]
+% \clearpage
+
+% MAIN CONTENT
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\subfile{chapters/01_introduction.tex}
+\subfile{chapters/99_bibliography.tex}
+
+% APPENDIX
+\appendix
+\chapter{Additional documentation}
+Appendix
+
+\end{document}
