@@ -1,0 +1,30 @@
+\chapter{Literature review}
+
+Research suggests numerous approaches to detect [...]
+
+\subsection{Detection without machine learning}
+
+\subsubsection{Honeypots}
+
+A honeypot is a highly versatile tool which is used in numerous security fields, such as network forensics and intrusion detection, its purpose is to be proved, attacked or compromised\cite{10.1145/1233341.1233399}.
+In the web domain, honeypots are invisible elements on a webpage that are not meant to be interacted with by human users. When a bot interacts with these elements, such as clicking a link that is hidden in the browser via CSS yet present in the HTML source code, it can be identified as an automated bot.
+
+They have been proven useful in identifying non-sophisticated bots\cite{chiapponi}\cite{becker2026online} and studying their behaviour\cite{spidertrap}. Recently, honeypots have been used to return poisoned information to AI training scrapers, Anubis and Iocaine create invisible links that when followed lead the bot into an infinite set of pages poisoned information\cite{anubis_honeypot_overview}\cite{iocaine}.
+
+\subsubsection{CAPTCHAs}
+CAPTCHAs are a widely used method to distinguish between human users and bots, seen in major security providers such as Cloudflare\cite{cloudflare_bot_management}. They present challenges that are easy for humans to solve but difficult for automated systems.
+Common types of CAPTCHAs include image recognition tasks, distorted text, and interactive puzzles\cite{searles2023}. While effective against many bots, CAPTCHAs can be bypassed by advanced AI systems\cite{searles2023} and negatively impact user experience\cite{10.1145/1978942.1979325}.
+
+\subsubsection{Other methods}
+
+Alternative detection methods have also been widely researched:
+Elisa Chiapponi used round-trip-time measurements and leveraged retransmission protocols to detect scraper bots behind residential IP proxies.\cite{chiapponi}.
+Steven Seiden et al. used adversarial content injection in order to identify which AI web scrapers belonged to each major AI provider.\cite{10.1145/3830454.3846799}
+
+\subsection{Detection using request-derived features}
+\subsection{Detection using mouse dynamics}
+\subsection{Detection using keystroke dynamics}
+
+\section{Research gap}
+
+\section{Commercial solutions}

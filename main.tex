@@ -122,6 +122,10 @@
 }
 \newacronym{tfg}{TFG}{Treball de Fi de Grau}
 
+% BIBLIOGRAPHY (IEEE numeric citations; compile with Biber)
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{references.bib}
+
 % 10. LINKS & METADATA
 \usepackage[hidelinks]{hyperref}
 \usepackage{orcidlink}
@@ -156,6 +160,7 @@
 \setcounter{page}{1}
 
 \subfile{chapters/01_introduction.tex}
+\subfile{chapters/02_sota.tex}
 \subfile{chapters/99_bibliography.tex}
 
 % APPENDIX
