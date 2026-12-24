@@ -75,11 +75,13 @@ Machine Learning Classification to Detect Bots Using Mouse Movement https://ieee
 Boğaziçi University Mouse Dynamics Dataset https://data.mendeley.com/datasets/w6cxr8yc7p/2
 * Dataset of OS mouse dynamics of 24 users
 
-https://arxiv.org/pdf/2607.26935
+What Does It Take to Detect an AI Agent? Minimal Feature Sets
+for Behavioral Detection under Browser Automation https://arxiv.org/pdf/2607.26935
 * Uses human replay from CaptchaSolve30k warped via KD-tree matching to fit required movements
 * XG-Boost achieves 100% detection, but via coincidental features (missing scroll events, empty raw mousemove streams before clicks, absent wheel events) rather than agent-specific signals
 * Classifies between labels: human, bot, **agent**
 * SAINT Transformer architecture achieves 100% detection with three labels
+* Detection is easy under API-driven automation because automation APIs do not emit the raw pointer-move and wheel-delta streams that a physical input device produces.
 
 
 
