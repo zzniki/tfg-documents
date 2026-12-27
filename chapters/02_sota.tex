@@ -1,6 +1,9 @@
 \chapter{Literature review}
 
-Research suggests numerous approaches to detect [...]
+Research suggests numerous approaches to detect different types of automated bots, ranging from mass-crawling bots to advanced AI-controlled scrapers.
+The different type of bots and their definitions will be discussed in greater detail in later chapters.
+
+This chapter provides an overview of the current state of the art in bot detection, highlighting the strengths and weaknesses of the proposed methods.
 
 \subsection{Detection without machine learning}
 
@@ -18,10 +21,33 @@ Common types of CAPTCHAs include image recognition tasks, distorted text, and in
 \subsubsection{Other methods}
 
 Alternative detection methods have also been widely researched:
-Elisa Chiapponi used round-trip-time measurements and leveraged retransmission protocols to detect scraper bots behind residential IP proxies.\cite{chiapponi}.
-Steven Seiden et al. used adversarial content injection in order to identify which AI web scrapers belonged to each major AI provider.\cite{10.1145/3830454.3846799}
+Elisa Chiapponi used round-trip-time measurements and leveraged retransmission protocols to detect scraper bots behind residential IP proxies\cite{chiapponi}.
+Steven Seiden et al. used adversarial content injection in order to identify which AI web scrapers belonged to each major AI provider\cite{10.1145/3830454.3846799}.
 
 \subsection{Detection using request-derived features}
+
+We will define request-derived features as those that can be extracted from the HTTP request itself, such as headers, user-agent strings, timing information and even protocol information such as TLS fingerprints.
+These features can provide valuable insights into the nature of the client making the request and appear to be the most widely used in bot detection using machine learning.
+
+Paper \cite{becker2026online} used features derived from single requests, like the user-agent, CFW field, and SEC consistency, without any timing information, to achieve an accuracy of 99.41\% with a K-Nearest Neighbors classifier.
+Ghaha Jarad used a similar approach, classifying bots using features derived from the JA4 TLS fingerprint of each request, achieving remarkable results using Gradient Boosting models\cite{jarad2026bot}.
+However, these methods relies on the assumption that none of these fields can be spoofed to appear as a perfect legitimate browser, which is not always the case with advanced bots, some even try to impersonate reputable crawler bots like GoogleBot\cite{10.1145/3830454.3846799}. Thus, we cannot be sure if the models will be effective against malicious bots.
+
+Papers \cite{fontana:hal-05319353} and \cite{fontana:hal-05470994} used timing and behavioural information extracted from HTTP requests to classify sessions using various classification models with remarkable results.
+It must be noted both experiments were conducted in narrow domains, e-commerce and booking platforms respectively, providing no proof of them being general models applicable to all websites.
+
+Luo et al. used sitemap images extracted from user sessions and classified them using a Convolutional Neural Network\cite{luo2019botgraphwebbotdetection}.
+This research also illustrates the differences in navigation behaviour between known crawler bots and normal users (Fig.~\ref{fig:luo-webgraph}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/webgraph_luo.png}
+    \caption{Trace images of web navigation sessions for crawler bots and normal users, from Luo et al. (2019)\cite{luo2019botgraphwebbotdetection}.}
+    \label{fig:luo-webgraph}
+\end{figure}
+
+
+
 \subsection{Detection using mouse dynamics}
 \subsection{Detection using keystroke dynamics}
 
