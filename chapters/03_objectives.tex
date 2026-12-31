@@ -1,6 +1,31 @@
-\chapter{Objectives & Limitations}
-
+\chapter{Objectives and Limitations}
+\subsection{Objectives}
+This study's main focus is to develop new advanced scraper bot detection techniques using machine learning, if this is accomplished, they will be implemented in a reverse proxy solution.
+\begin{itemize}
+    \item \textbf{Main Objectives:}
+    \begin{enumerate}
+        \item Develop novel techniques based on machine learning to detect advanced malicious web scraping activities.
+        \item Develop a reverse proxy solution to autonomously detect and block malicious web scraping.
+    \end{enumerate}
+    \item \textbf{Secondary Objectives:} These objectives establish a pathway to accomplish the main objectives, providing a structured approach to the research and development process.
+    \begin{enumerate}
+        \item Analyze existing web scraping techniques in order to understand the current landscape.
+        \item Study current bot detection methods and anomaly detection techniques used in other industries.
+        \item Develop detection and mitigation strategies against advanced bots.
+        \item Evaluate the effectiveness of the proposed strategies through rigorous testing and analysis.
+        \item Implement a reverse proxy solution that incorporates the developed strategies.
+        \item Evaluate the performance of the proposed solution.
+    \end{enumerate}
+\end{itemize}
 \subsection{Limitations}
+This project has several limitations that define its scope and prevent unrealistic expectations:
+\begin{itemize}
+    \item \textbf{Deliverables:} The primary deliverable is the development and evaluation of the proposed machine learning detection techniques. The implementation of an online reverse proxy will depend on the success of the detection techniques and available development time. Therefore, a fully funcional reverse proxy is not guaranteed as a final deliverable.
+    \item \textbf{Production Readiness:} The proposed solution will be developed as an experimental prototype instead of a production-ready product. Features such as high availability, distributed deployment, cluster management, etc. are outside the scope of this project.
+    \item \textbf{User Interface:} The project does not aim to develop a graphical user interface. If time allows for it, a simple interface could be implemented in the proxy. However, interactions with the system will primarily take place via command-line tools.
+    \item \textbf{Accuracy:} Machine learning models are inherently probabilistic and may not achieve perfect accuracy. Thus, false positives and negatives are expected and will receive special attention in minimizing them and evaluating their impact. 
+\end{itemize}
+
 \subsection{Target Groups}
-This project targets primarily two audiences: developers or researchers in web scraping and bot detection and website owners or administrators who want to protect their websites from malicious scraping activities.
-The first group will benefit from the insights and methodologies presented in this thesis, while the second group will be able to use the final reverse proxy solution to protect their websites.
+This project targets primarily two audiences: developers or researchers in web scraping and bot detection, and website owners or administrators who want to protect their websites from malicious scraping activities.
+The first group will benefit from the insights and methodologies presented in this thesis, while the second group will be able to use the final reverse proxy solution to protect their websites, this group includes organizations and individuals.
